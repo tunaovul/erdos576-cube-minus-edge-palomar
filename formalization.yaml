@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Turán number of the cube minus an edge (Erdős Problem 576, variant)"
+  description: >-
+    Let Q₃ be the cube graph (8 vertices, 12 edges) and ex(n; H) the largest
+    number of edges of a graph on n vertices with no subgraph isomorphic to
+    H. Erdős Problem 576 asks for the order of growth of ex(n; Q_k); for Q₃
+    it is open. Erdős and Simonovits (1970) proved that ex(n; Q₃ − e) has
+    order n^{3/2} for an edge e of Q₃. This entry proves that theorem in
+    the form of formal-conjectures' erdos_576.variants.missing_edge: for
+    every edge e of Q₃, ex(n; Q₃ − e) =Θ[atTop] n^{3/2}. Upper bound: a
+    graph with more than 5(⌊√n⌋ + 1)n edges has a subgraph of minimum
+    degree at least 5(⌊√n⌋ + 1); counting walks u − x − y − w with u ≠ w
+    gives u ≠ w with many edges between their neighbourhoods; a greedy path
+    x₁y₁x₂y₂x₃y₃ there, with u joined to the xᵢ and w to the yᵢ, is a copy
+    of Q₃ − e (a direct form of the Erdős–Simonovits reduction with
+    Q₃ − e ⊆ K_{1,1} ∗ P₆). This gives ex(n; Q₃ − e) ≤ 10 n^{3/2}. Lower
+    bound: Q₃ − e contains a 4-cycle, the point-line incidence graph of the
+    affine plane over 𝔽_p has 2p² vertices, p³ edges and no 4-cycle, and
+    Bertrand's postulate gives ex(n; Q₃ − e) ≥ n^{3/2}/216 for n ≥ 8. As far
+    as we know, this is the first Lean proof of the formal-conjectures
+    statement. The mathematics is classical.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35"]
+
+sources:
+  - title: "Some extremal problems in graph theory"
+    authors:
+      - "Paul Erdős"
+      - "Miklós Simonovits"
+    type: paper
+    location: "Combinatorial Theory and Its Applications I (Proc. Colloq. Balatonfüred, 1969), North-Holland, Amsterdam, 1970, 377–390"
+    relationship: formalizes
+    note: >-
+      Proves that ex(n; Q₃ − e) has order n^{3/2}, the theorem formalized
+      here. The paper itself was not read; its content is taken from the
+      account of Füredi and Simonovits and from formal-conjectures' reference
+      [ErSi70].
+    author_endorsement: not-contacted
+  - title: "The history of degenerate (bipartite) extremal graph problems"
+    authors:
+      - "Zoltán Füredi"
+      - "Miklós Simonovits"
+    type: paper
+    id: "https://arxiv.org/abs/1306.5167"
+    location: "Erdős Centennial, Bolyai Soc. Math. Stud. 25, János Bolyai Math. Soc., Budapest, 2013, 169–264"
+    relationship: background
+    note: >-
+      Theorem 7.2 (the Erdős–Simonovits reduction theorem), Corollary 7.3
+      (ex(n; K_{t,t} ∗ L) = O(n^{2−1/(t+1)}) for a tree L) and Corollary 7.4
+      (ex(n; Q₈ − e) = O(n^{3/2}), the cube being called Q₈ there, since
+      Q₈ − e is a subgraph of K_{1,1} ∗ P₆). The Lean proof of the upper
+      bound is a direct version of this argument with t = 1 and L = P₆.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #576"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/576"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/576"
+    relationship: background
+    note: >-
+      The open question (the order of growth of ex(n; Q_k), and for Q₃
+      whether it is n^{8/5}). This entry proves the solved variant for the
+      cube minus an edge and does not address the open question.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/1a8321c2d01abccab85b4364e31020b4d684770e/FormalConjectures/ErdosProblems/576.lean"
+    relationship: builds-on
+    note: >-
+      The statement of Erdos576.erdos_576.variants.missing_edge (tagged
+      research solved, added in pull request 7131, unchanged on main as of
+      2026-12-17) is copied verbatim as the type of the theorem here. The
+      definition SimpleGraph.hypercube is copied from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Hypercube.lean
+      at commit 54914c8e4fcb429392af49d784274db329ae9feb (the same file on
+      main), with one change explained under fidelity. As far as we know,
+      no Lean proof of this statement existed before this one: a search on
+      2026-12-17 of formal-conjectures main and its open pull requests, the
+      Palomar registry, plby/lean-proofs, Left to Solve, and GitHub code and
+      repository search found none.
+  - id: "https://github.com/tunaovul/erdos576-cube-minus-edge-lean"
+    relationship: other
+    note: >-
+      The same proof on Lean v4.33.1, depending on formal-conjectures at
+      commit 54914c8e and importing its SimpleGraph.hypercube unchanged.
+      This entry is its port to Lean v4.35.0 and Mathlib alone.
+
+status:
+  scope: >-
+    Formalizes formal-conjectures' erdos_576.variants.missing_edge: for every
+    edge e of Q₃ (SimpleGraph.hypercube 3), the function
+    n ↦ extremalNumber n ((hypercube 3).deleteEdges {e}) is Θ(n^{3/2}) along
+    atTop, both directions. The proof gives the constants 10 (upper, n ≥ 1)
+    and 1/216 (lower, n ≥ 8). The open question of Erdős Problem 576 is not
+    addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean proof written in a research harness with a locked statement,
+        kernel-checked verification and standard axioms only. Blind attempt:
+        the agent was given only the statement file, without the literature
+        notes or the proof plan, in a copy of the workspace from which they
+        were removed. It reached a complete proof of 628 lines in about 38
+        minutes. A second attempt given a proof plan was stopped when the
+        blind attempt succeeded.
+      cost:
+        wall_time: "about 38 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Statement only, no brief and no informal proof.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Race check for existing Lean proofs, statement copy from
+        formal-conjectures, port of the proof to this Palomar layout (Lean
+        v4.35.0, Mathlib v4.35.0, module system, Mathlib-only Challenge) and
+        documentation.
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the Lean proof. The mathematics is Erdős and Simonovits's
+    (1970). The human maintainer chose the target and approved the formal
+    statement before any proving, after seeing it with an English
+    paraphrase and its edge cases. AI agents (Claude models) wrote the proof,
+    and the Lean kernel checked it.
+
+fidelity:
+  divergences: >-
+    None in the statement, which is formal-conjectures' text verbatim.
+    SimpleGraph.hypercube is formal-conjectures' definition with the same
+    Adj field, #{i | u i ≠ v i} = 1. Its symm proof field, by simp
+    [eq_comm] upstream, is replaced here by a term proof through
+    Finset.filter_congr and ne_comm, in Challenge.lean and in the copy used
+    by the proof. The reason is that simp [eq_comm] creates a private
+    auxiliary lemma whose name contains the module name, so the definition
+    elaborated in Challenge.lean and in Erdos576CubeMinusEdge/Statement.lean
+    would differ and Comparator would reject the pair. The field is a proof
+    of a proposition, so by proof irrelevance the graph is the same. The
+    edge set of Q₃ is nonempty (12 edges), so the statement is not vacuous;
+    deleteEdges {e} keeps all 8 vertices; extremalNumber counts subgraph
+    copies, not necessarily induced; (3 / 2 : ℝ) is a real exponent.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the Lean proof. Correctness rests on the Lean
+    kernel and the independent kernels run by Comparator. The statement is
+    formal-conjectures' and was approved by the human maintainer before
+    proving. The mathematics is a classical theorem of Erdős and Simonovits;
+    no new mathematics is claimed.
+
+alignment:
+  namespace: "Erdos576CubeMinusEdge"
+  statements:
+    - source: "Erdős–Simonovits (1970): ex(n; Q₃ − e) has order n^{3/2}"
+      lean: "Erdos576CubeMinusEdge.erdos_576_variants_missing_edge"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every e ∈ (hypercube 3).edgeSet,
+        (fun n ↦ (extremalNumber n ((hypercube 3).deleteEdges {e}) : ℝ))
+        =Θ[atTop] (fun n ↦ (n : ℝ) ^ (3 / 2 : ℝ)); the type of
+        formal-conjectures' Erdos576.erdos_576.variants.missing_edge.
+
+acknowledgements: >-
+  Mathlib, including SimpleGraph.extremalNumber. P. Erdős and M. Simonovits
+  for the theorem, and Z. Füredi and M. Simonovits for the account of it
+  followed here. The statement and the definition SimpleGraph.hypercube are
+  from google-deepmind/formal-conjectures (Apache-2.0, copyright The Formal
+  Conjectures Authors).

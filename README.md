@@ -90,9 +90,9 @@ Corollaries 7.3 and 7.4).
 4. $u$, $w$ and the path carry a copy of $Q_3 - e$ for each of the 12 edges $e$, checked by
    `decide` over the Boolean coordinates.
 
-**Lower bound** (`Lower.lean`, `Proof.lean`): $Q_3 - e$ contains a 4-cycle. The point-line
-incidence graph of the affine plane over $\mathbb F_p$ has $2p^2$ vertices, $p^3$ edges and no
-4-cycle. Bertrand's postulate gives a prime $p$ with $2p^2 \le n$ and $216\,p^3 \ge n^{3/2}$ for
+**Lower bound** (`Lower.lean`, `Proof.lean`): $Q_3 - e$ contains a 4-cycle. Join the $p^2$ points
+of the affine plane over $\mathbb F_p$ to its $p^2$ nonvertical lines $y = ax + b$ by incidence.
+This graph has $2p^2$ vertices, $p^3$ edges and no 4-cycle. Bertrand's postulate gives a prime $p$ with $2p^2 \le n$ and $216\,p^3 \ge n^{3/2}$ for
 $n \ge 8$, so $\mathrm{ex}(n; Q_3 - e) \ge n^{3/2}/216$.
 
 This repository is a port of

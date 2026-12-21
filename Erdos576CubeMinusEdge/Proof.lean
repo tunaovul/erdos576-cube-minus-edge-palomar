@@ -10,8 +10,9 @@ public import Erdos576CubeMinusEdge.Lower
 * Upper bound (`Erdos576CubeMinusEdge/Upper.lean`): a `(Q₃ - e)`-free graph on `n` vertices
   has at most `5 (⌊√n⌋ + 1) n ≤ 10 n^{3/2}` edges.
 * Lower bound (`Erdos576CubeMinusEdge/Lower.lean`): for a prime `p` with `2 p² ≤ n`, the
-  point-line incidence graph of the affine plane over `𝔽_p` is `C₄`-free, hence `(Q₃ - e)`-free,
-  and has `p³` edges; Bertrand's postulate gives such a `p` with `216 p³ ≥ n^{3/2}`.
+  incidence graph between the points of the affine plane over `𝔽_p` and its nonvertical lines
+  `y = a x + b` is `C₄`-free, hence `(Q₃ - e)`-free, and has `2 p²` vertices and `p³` edges;
+  Bertrand's postulate gives such a `p` with `216 p³ ≥ n^{3/2}`.
 -/
 
 @[expose] public section

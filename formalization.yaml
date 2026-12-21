@@ -17,8 +17,9 @@ project:
     x₁y₁x₂y₂x₃y₃ there, with u joined to the xᵢ and w to the yᵢ, is a copy
     of Q₃ − e (a direct form of the Erdős–Simonovits reduction with
     Q₃ − e ⊆ K_{1,1} ∗ P₆). This gives ex(n; Q₃ − e) ≤ 10 n^{3/2}. Lower
-    bound: Q₃ − e contains a 4-cycle, the point-line incidence graph of the
-    affine plane over 𝔽_p has 2p² vertices, p³ edges and no 4-cycle, and
+    bound: Q₃ − e contains a 4-cycle, the incidence graph between the
+    points of the affine plane over 𝔽_p and its nonvertical lines
+    y = ax + b has 2p² vertices, p³ edges and no 4-cycle, and
     Bertrand's postulate gives ex(n; Q₃ − e) ≥ n^{3/2}/216 for n ≥ 8. As far
     as we know, this is the first Lean proof of the formal-conjectures
     statement. The mathematics is classical.
